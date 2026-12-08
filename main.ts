@@ -19,9 +19,12 @@ import * as path from "node:path";
 // scoring. Screen PARTIAL (69/120 attempted, 55 ok): d01 0.78 (10/10 ok),
 // d02 0.70 (10/10 ok), d03 0.37, d04 0.48, d05 0.42, d06 0.22 (5 ok);
 // d07-d12 untested (judge cap hit). Confirm NOT run: no judge left.
-// d01 clears the 0.65 target, so it is the pick as dueled. ENTRY below is d01.
+// d01 clears the 0.65 target, so it is the pick as dueled. ENTRY below is d01r:
+// d01 revised once, arithmetic fix only: "20.7% slide from $59,444 to a
+// $41,334 low" was wrong (that fall is 30.5%; 20.7% is the week-to-now fall).
+// Price call, range, confidence, mechanism and falsifier are unchanged.
 const ENTRY: string =
-  "Bitcoin trades at $47,197 on 8 December, up 1.5% in 24 hours after a 20.7% slide from $59,444 a week ago to a $41,334 low. The bounce already cleared the $46,509 to $48,563 overnight range, and 24-hour volume near $49.8 billion shows real buyers, not a thin short-covering spike. With sellers exhausted by the flush and year-end liquidity thin, the path of least resistance into Christmas is up through the $50,000 round number. Christmas Day call: $50,000, range $45,000 to $53,000, confidence 55%. Wrong if BTC closes below $46,509: that breaks the bounce and reopens $41,334.";
+  "Bitcoin trades at $47,197 on 8 December, up 1.5% in 24 hours after falling 20.7% in a week from $59,444 and bottoming at $41,334. The bounce already cleared the $46,509 to $48,563 overnight range, and 24-hour volume near $49.8 billion shows real buyers, not a thin short-covering spike. With sellers exhausted by the flush and year-end liquidity thin, the path of least resistance into Christmas is up through the $50,000 round number. Christmas Day call: $50,000, range $45,000 to $53,000, confidence 55%. Wrong if BTC closes below $46,509: that breaks the bounce and reopens $41,334.";
 
 function emit(text: string): void {
   // Gate guard: the sealed scorer only accepts 1-800 chars. Warn loudly
